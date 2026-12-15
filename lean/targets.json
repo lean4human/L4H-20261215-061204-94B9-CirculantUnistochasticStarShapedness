@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-061204-94B9-CirculantUnistochasticStarShapedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a",
+      "source": {
+        "revision": "312519468e07a7baa0b7193364499060161d6bde",
+        "path": "README.md",
+        "sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
+        "authors": [
+          "Grzegorz Rajchel-Mieldzioć",
+          "Kamil Korzekwa",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section V, Conclusions and Outlook, printed and PDF page 13, the first restriction in the sentence on star-shapedness.",
+        "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski pose the restricted question in Section V. Corollary 16 gives the three-dimensional unistochastic result and credits its earlier observation to Bengtsson, Ericsson, Kuś, Tadej and Życzkowski, reference 18. Theorem 17 proves the four-dimensional circulant case. Section V summarizes the range up to dimension four."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, let $\\mathcal{C}_d$ be the set of real $d\\times d$ circulant matrices and $\\mathcal{U}_d$ the set of unistochastic matrices of that size. Let $W_d$ be the flat van der Waerden matrix with entries\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$\n\nIs $\\mathcal{C}_d\\cap\\mathcal{U}_d$ star-shaped about $W_d$ in every positive dimension? For every $d\\ge 1$ and every $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$, must the following hold throughout the segment from $W_d$ to $B$?\n$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$\n\nThe source establishes this through dimension four. Corollary 16 gives star-shapedness of $\\mathcal{U}_3$, and Theorem 17 establishes the circulant assertion in dimension four.",
+          "title": "Are circulant unistochastic matrices star-shaped about the flat matrix?",
+          "value": "A resolution would determine whether mixing any circulant unistochastic matrix with the uniform matrix preserves unistochasticity in every dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，令 $\\mathcal{C}_d$ 为所有 $d\\times d$ 实循环矩阵的集合，$\\mathcal{U}_d$ 为同阶酉随机矩阵的集合。平坦的范德瓦尔登矩阵 $W_d$ 的各项为\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$\n\n在每个正维度，$\\mathcal{C}_d\\cap\\mathcal{U}_d$ 都关于 $W_d$ 星形吗？对任意 $d\\ge 1$ 及任意 $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$，从 $W_d$ 到 $B$ 的整条线段是否都满足下式？\n$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$\n\n原文已确立四阶及以下的结论。推论 16 给出 $\\mathcal{U}_3$ 的星形性，定理 17 给出四阶循环情形的结论。",
+          "title": "循环酉随机矩阵关于平坦矩阵是星形的吗？",
+          "value": "解答将确定任意循环酉随机矩阵与均匀矩阵作凸组合时，是否在所有维度都保持酉随机性。"
+        }
+      }
+    }
+  }
 }
