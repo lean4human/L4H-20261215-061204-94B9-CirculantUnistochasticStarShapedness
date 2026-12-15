@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero is excluded, and order one is included, where the only unistochastic matrix is [1].",
+      "clause": "positive-dimension",
+      "conclusion": "The conclusion is required in every positive order subject to the matrix-membership and segment conditions.",
+      "definitions": "Fin d indexes the d rows and columns by zero-based residues.",
+      "dependencies": "Uses natural numbers, Fin and real matrices. The cast of positive d to ℝ is nonzero.",
+      "hypotheses": "The hypothesis 0 < d is equivalent to d ≥ 1 for natural numbers.",
+      "nonvacuity": "Every positive order has an identity matrix with a unitary identity witness.",
+      "quantifiers": "Every positive natural number d is quantified, then every real square matrix of order d.",
+      "scope_and_credit": "Section V of arXiv:2101.11288v1 reports the circulant cases through order four. Proving the full proposition therefore boils down to the remaining orders d ≥ 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference convention accounts for wraparound. At d = 1 the residue profile has just one coordinate.",
+      "clause": "circulant-real-matrix",
+      "conclusion": "The first conjunct asserts that the real matrix B is circulant.",
+      "definitions": "Definition 5, Eq. (7), means B(j,k) = v(j−k) with v(r) = B(r,0). Conversely this difference formula implies the shift equality.",
+      "dependencies": "Matrix.circulant in Mathlib.LinearAlgebra.Matrix.Circulant supplies the difference-indexed matrix.",
+      "hypotheses": "The indices are in Fin d with modular subtraction in positive order.",
+      "nonvacuity": "Constant profiles are allowed, as is the first column of the identity.",
+      "quantifiers": "The displayed equality holds for all residue indices j, k, and ℓ. Lean existentially quantifies the column profile v.",
+      "scope_and_credit": "Definition 5 appears on printed page 4. The first restriction in §V applies its circulant condition to the real transition matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are allowed. The output can have a different unitary witness from the input.",
+      "clause": "unitary-witness",
+      "conclusion": "Membership in the intersection is equivalent to a circulant real matrix and an unrestricted complex unitary witness.",
+      "definitions": "Matrix.unitaryGroup expresses complex unitarity, and the complex norm is the modulus. The independent circulant conjunct applies to B.",
+      "dependencies": "Mathlib.Analysis.Complex.Basic supplies complex norm and Mathlib.LinearAlgebra.Matrix.UnitaryGroup supplies the matrix unitary group.",
+      "hypotheses": "Unitary rows and columns have squared moduli summing to one, and every squared modulus is nonnegative. These give the bistochastic condition in Definition 4.",
+      "nonvacuity": "The complex identity witnesses the real identity, and a normalized Fourier matrix witnesses W_d.",
+      "quantifiers": "There exists a complex matrix U of the same order whose squared entry moduli agree at every i, j.",
+      "scope_and_credit": "Definition 4 is on page 3. Definition 6 on page 4 requires a circulant unitary lift and defines the set for the parenthetical §V question. Lemma 18 on page 11 identifies the two sets through order four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "W₁ is [1]. At t = 0 the segment formula evaluates to W_d.",
+      "clause": "flat-center",
+      "conclusion": "The designated point for star-shapedness is precisely the flat matrix.",
+      "definitions": "The van der Waerden matrix W_d has the real number 1/d at each of its d² entries.",
+      "dependencies": "Matrix.of builds a matrix from its entries using real division and the natural-to-real cast.",
+      "hypotheses": "The enclosing target only uses d with 0 < d.",
+      "nonvacuity": "The constant real profile 1/d gives the circulant structure and the normalized Fourier matrix has entry moduli 1/√d.",
+      "quantifiers": "For each positive d, every row and column coordinate has the same value.",
+      "scope_and_credit": "Section I, printed page 1, defines W_d as the flat centre of the Birkhoff polytope. Theorem 14 and Eq. (39), page 7, give the convention for segments with this centre.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B = W_d is allowed and gives a constant segment. The identity is another allowed endpoint.",
+      "clause": "admissible-endpoint",
+      "conclusion": "Every admissible B is an endpoint for the segment condition, with W_d as the other endpoint.",
+      "definitions": "The predicate combines the circulant condition and the existence of an arbitrary unitary lift with the required moduli.",
+      "dependencies": "The same IsCirculantUnistochastic predicate provides the input and output membership requirements.",
+      "hypotheses": "The endpoint B belongs to C_d ∩ U_d. Membership already implies bistochasticity.",
+      "nonvacuity": "Identity and flat matrices belong to the intersection in every positive order.",
+      "quantifiers": "The assertion takes every real square matrix of the given positive order that satisfies the membership predicate.",
+      "scope_and_credit": "This endpoint domain is the first circulant restriction in §V on page 13. The parenthetical restriction in the same sentence uses Definition 6 for input and output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes W_d at t = 0 and B at t = 1. Any counterexample must use 0 < t < 1.",
+      "clause": "whole-segment",
+      "conclusion": "The entire segment belongs to C_d ∩ U_d. Circulantness is preserved by linearity, leaving the unistochastic membership as the mathematical question.",
+      "definitions": "Matrix.of gives the entrywise convex combination (1−t)W_d + tB. Setting t = 1−λ gives the paper’s Eq. (39) convention.",
+      "dependencies": "Uses the frozen flat definition, real arithmetic and the same membership predicate as the premise.",
+      "hypotheses": "Positive d, an admissible B, and both inequalities 0 ≤ t and t ≤ 1.",
+      "nonvacuity": "The interval contains interior points and admissible non-flat endpoints exist for d ≥ 2.",
+      "quantifiers": "Every real t in the closed unit interval is tested for each admissible endpoint.",
+      "scope_and_credit": "In §IV.A, Eq. (52) covers d = 2 and Corollary 16 gives the result for U₃, which restricts to the circulant set. Theorem 17 directly settles d = 4. Lemma 18 transfers these cases to the second restriction. Theorem 20 bounds eigenvalues and supplies no segment membership theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea5e8d5121ea543d25acecf5b6f79e3fc5a48568d65533adc69e27ddcbdf0a6e",
+  "repository": "lean4human/L4H-20261215-061204-94B9-CirculantUnistochasticStarShapedness",
+  "reviewer_operation": "site-review-fCN98qUkeZ-crSaBDpOx2Ch44uohw0Ce3kxWoAlg7v8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed and PDF page 13 of arXiv:2101.11288v1, §V, contains the sentence “Obviously, the star-shapedness of the set of unistochastic matrices U_d for d > 3 is still left open, but one may also want to attack a simpler problem restricting to circulant unistochastic matrices (or even to doubly circulant unistochastic matrices).” Page 1 supplies the centre and Eq. (39) on page 7 explains the segment convention. The frozen proposition is precisely the yes-or-no statement for the first restriction, with a proof resolving it positively and a counterexample resolving it negatively. Order one follows from the sole entry being one. For order two use §IV.A and Eq. (52), and for order three apply Corollary 16 and convex closure of the circulant linear subspace. Theorem 17 settles order four. Lemma 18 gives C_d ∩ U_d = C_d² for d ≤ 4, so the same conclusions apply to the second restriction in those orders. The four-dimensional proof constructs a circulant unitary witness. The paper leaves d ≥ 5 open for the first restriction. The saved references appropriately use open-as-of on the §V item and background roles for definitions and small-order results. Theorem 14 covers the bracelet and factorisable sets, and Theorem 20 covers eigenvalue inclusion in a hypocycloid. The reviewed catalogue snapshots and the identified same-paper records supplied no full solution or equivalent existing target for this first restriction. The saved problem L4H-20261209-021829-1DF0-UnistochasticStarShapedness concerns the unrestricted set. Its affirmative resolution would imply this restriction by linear closure of circulant matrices and the known small orders. The catalogue lists it as unproved. The sibling L4H-20261215-061204-94BA-DoublyCirculantUnistochasticStarShapedness requires a circulant unitary on both ends of the implication. The registered refutation of Conjecture 19 under L4H-20261209-022631-3A19-CirculantUnitaryLiftConjecture19 demonstrates distinct admissible sets in order ten. Its witness tests the existence of a lift for a single matrix. A star-shapedness counterexample requires an admissible endpoint and an interior point on its segment to W_d.",
+  "source_digest": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
+  "target_id": "proposition"
+}

@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$",
+      "id": "positive-dimension",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $B$ is circulant if $B_{j+\\ell,k}=B_{j,k-\\ell}$ for all indices modulo $d$.",
+      "id": "circulant-real-matrix",
+      "lean_fragment": "  (∃ v : Fin d → ℝ, B = Matrix.circulant v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is unistochastic if $B_{jk}=|U_{jk}|^2$ for some complex unitary matrix $U$. This condition already implies bistochasticity. The circulant condition is on $B$, and the witnessing $U$ may be any complex unitary. Definition 6 uses $\\mathcal{C}_d^2$ for the matrices admitting a circulant unitary witness.",
+      "id": "unitary-witness",
+      "lean_fragment": "  (∃ v : Fin d → ℝ, B = Matrix.circulant v) ∧\n    ∃ U : Matrix (Fin d) (Fin d) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin d) ℂ ∧ ∀ i j, B i j = ‖U i j‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W_d$ be the flat van der Waerden matrix with entries\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$",
+      "id": "flat-center",
+      "lean_fragment": "def CirculantUnistochasticStarShaped.flat (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of fun _ _ => (1 : ℝ) / (d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d\\ge 1$ and every $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$,",
+      "id": "admissible-endpoint",
+      "lean_fragment": "    ∀ B : Matrix (Fin d) (Fin d) ℝ,\n      CirculantUnistochasticStarShaped.IsCirculantUnistochastic B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$",
+      "id": "whole-segment",
+      "lean_fragment": "      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        CirculantUnistochasticStarShaped.IsCirculantUnistochastic\n          (Matrix.of fun i j => (1 - t) * CirculantUnistochasticStarShaped.flat d i j + t * B i j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-312519468e07a7baa0b7193364499060161d6bde",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes the first circulant restriction with a real circulant matrix and an arbitrary complex unitary witness at each admissible point. Its truth or falsity answers the question in the identified version.",
+      "credit": "Grzegorz Rajchel-Mieldzioć, Kamil Korzekwa, Zbigniew Puchała and Karol Życzkowski pose this restriction in Section V. The discussion after Corollary 16 credits the earlier three-dimensional observation to Bengtsson, Ericsson, Kuś, Tadej and Życzkowski, their reference [18]. Theorem 17 establishes the circulant result in order four.",
+      "motivation": "Does mixing a circulant unistochastic matrix with the uniform matrix preserve a unitary realization at every point of the segment in every positive dimension?",
+      "statement": "For each positive integer $d$, let $\\mathcal{C}_d$ be the set of real $d\\times d$ circulant matrices and $\\mathcal{U}_d$ the set of unistochastic matrices of that size. Let $W_d$ be the flat van der Waerden matrix with entries\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$\n\nIs $\\mathcal{C}_d\\cap\\mathcal{U}_d$ star-shaped about $W_d$ in every positive dimension? For every $d\\ge 1$ and every $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$, must the following hold throughout the segment from $W_d$ to $B$?\n$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$\n\nThe source establishes this through dimension four. Corollary 16 gives star-shapedness of $\\mathcal{U}_3$, and Theorem 17 establishes the circulant assertion in dimension four.",
+      "title": "Are circulant unistochastic matrices star-shaped about the flat matrix?"
+    },
+    "zh": {
+      "contribution": "Lean 命题将循环性施加于实矩阵，并在整条线段上要求存在给出对应元素平方模的复酉矩阵。证明或否证该命题即可回答所定位的第一种限制。",
+      "credit": "Grzegorz Rajchel-Mieldzioć、Kamil Korzekwa、Zbigniew Puchała 和 Karol Życzkowski 在第 V 节提出这一限制。推论 16 后的说明将三阶星形性的早期观察归于文献 [18] 的 Bengtsson、Ericsson、Kuś、Tadej 和 Życzkowski。定理 17 确立四阶循环情形。",
+      "motivation": "把循环酉随机矩阵与均匀矩阵作凸组合时，是否在每个正维度都能为整条线段上的实矩阵找到复酉实现？",
+      "statement": "对每个正整数 $d$，令 $\\mathcal{C}_d$ 为所有 $d\\times d$ 实循环矩阵的集合，$\\mathcal{U}_d$ 为同阶酉随机矩阵的集合。平坦的范德瓦尔登矩阵 $W_d$ 的各项为\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$\n\n在每个正维度，$\\mathcal{C}_d\\cap\\mathcal{U}_d$ 都关于 $W_d$ 星形吗？对任意 $d\\ge 1$ 及任意 $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$，从 $W_d$ 到 $B$ 的整条线段是否都满足下式？\n$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$\n\n原文已确立四阶及以下的结论。推论 16 给出 $\\mathcal{U}_3$ 的星形性，定理 17 给出四阶循环情形的结论。",
+      "title": "循环酉随机矩阵关于平坦矩阵是星形的吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-061204-94B9-CirculantUnistochasticStarShapedness",
+  "review_scope": {
+    "boundary_cases": "Order one and both parameter endpoints are included. The source handles order two in §IV.A and Eq. (52), order three in Corollary 16 and order four in Theorem 17. Lemma 18 applies to the second restriction in these orders.",
+    "correspondence": {
+      "conclusion": "The matrix (1−t)W_d + tB is circulant and unistochastic at every such t.",
+      "correspondence": "Fin d, Matrix.circulant, Matrix.unitaryGroup and the squared complex norm implement the corresponding domains and predicates. The manuscript and target use t = 1−λ relative to Eq. (39). The English manuscript fields agree with the saved English content. Both translations were reviewed in the same revision of the admin content and rendered using KaTeX 0.19.1.",
+      "definitions": "Section I, page 1, defines W_d with all entries 1/d. Section II, Definition 4 on page 3, identifies unistochastic entries with squared unitary moduli. Definitions 5 and 6 on page 4 identify the circulant structure and the separate circulant-lift restriction.",
+      "hypotheses": "A positive integer d, a real d-by-d circulant unistochastic matrix B, and each real t satisfying 0 ≤ t ≤ 1.",
+      "reviewer": "site-review-fCN98qUkeZ-crSaBDpOx2Ch44uohw0Ce3kxWoAlg7v8",
+      "scope": "The positive-dimensional target uses C_d ∩ U_d. Definition 6 gives C_d², with a circulant unitary lift for each point, and corresponds to the parenthetical question. Lemma 18 shows equality through order four. The paper settles star-shapedness for both restrictions through order four and leaves higher orders open in this version.",
+      "source_statement": "arXiv:2101.11288v1, Section V, Conclusions and Outlook, printed and PDF page 13, first restriction in the sentence beginning “Obviously, the star-shapedness”. The arXiv stamp is 27 Jan 2021."
+    },
+    "dependencies": "The proposition uses the pinned Target.lean imports for complex norms, circulant matrices and unitary groups. Mathematical correspondence was checked by direct reading of the frozen inputs and fixed PDF.",
+    "domains": "Natural numbers restricted to d > 0, real matrices indexed by Fin d, complex unitary witnesses of the same size, and real segment parameters in [0,1].",
+    "nonvacuity": "The identity gives an admissible endpoint in every order. The constant matrix W_d is circulant, and normalized Fourier entries supply its unistochasticity.",
+    "preparer": "site-publication-312519468e07a7baa0b7193364499060161d6bde",
+    "reviewer": "site-review-fCN98qUkeZ-crSaBDpOx2Ch44uohw0Ce3kxWoAlg7v8",
+    "source_sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
+    "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grzegorz Rajchel-Mieldzioć",
+      "Kamil Korzekwa",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section V, Conclusions and Outlook, printed and PDF page 13, the first restriction in the sentence on star-shapedness.",
+    "path": "README.md",
+    "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski pose the restricted question in Section V. Corollary 16 gives the three-dimensional unistochastic result and credits its earlier observation to Bengtsson, Ericsson, Kuś, Tadej and Życzkowski, reference 18. Theorem 17 proves the four-dimensional circulant case. Section V summarizes the range up to dimension four.",
+    "revision": "312519468e07a7baa0b7193364499060161d6bde",
+    "sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3"
+  },
+  "source_digest": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
+  "sources": {
+    "README.md": {
+      "sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Circulant\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\n/-- Membership in `C_d ∩ U_d` from Definitions 4 and 5 of arXiv:2101.11288v1.\nThe real matrix is circulant and the complex unitary can be arbitrary. -/\ndef CirculantUnistochasticStarShaped.IsCirculantUnistochastic {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  (∃ v : Fin d → ℝ, B = Matrix.circulant v) ∧\n    ∃ U : Matrix (Fin d) (Fin d) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin d) ℂ ∧ ∀ i j, B i j = ‖U i j‖ ^ 2\n\n/-- The flat van der Waerden matrix has every entry equal to `1 / d`. -/\ndef CirculantUnistochasticStarShaped.flat (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of fun _ _ => (1 : ℝ) / (d : ℝ)\n\n/-- The first circulant restriction of the star-shapedness question in §V,\nprinted page 13 of arXiv:2101.11288v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ,\n      CirculantUnistochasticStarShaped.IsCirculantUnistochastic B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        CirculantUnistochasticStarShaped.IsCirculantUnistochastic\n          (Matrix.of fun i j => (1 - t) * CirculantUnistochasticStarShaped.flat d i j + t * B i j)\n",
+    "state": "preparing",
+    "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a"
+  },
+  "target_id": "proposition"
+}
