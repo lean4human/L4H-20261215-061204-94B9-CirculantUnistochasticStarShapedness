@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a",
-      "source": {
-        "revision": "312519468e07a7baa0b7193364499060161d6bde",
-        "path": "README.md",
-        "sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
-        "authors": [
-          "Grzegorz Rajchel-Mieldzioć",
-          "Kamil Korzekwa",
-          "Zbigniew Puchała",
-          "Karol Życzkowski"
-        ],
-        "locator": "Section V, Conclusions and Outlook, printed and PDF page 13, the first restriction in the sentence on star-shapedness.",
-        "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski pose the restricted question in Section V. Corollary 16 gives the three-dimensional unistochastic result and credits its earlier observation to Bengtsson, Ericsson, Kuś, Tadej and Życzkowski, reference 18. Theorem 17 proves the four-dimensional circulant case. Section V summarizes the range up to dimension four."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $d$, let $\\mathcal{C}_d$ be the set of real $d\\times d$ circulant matrices and $\\mathcal{U}_d$ the set of unistochastic matrices of that size. Let $W_d$ be the flat van der Waerden matrix with entries\n$$\n(W_d)_{jk}=\\frac{1}{d}\\qquad(0\\le j,k<d).\n$$\n\nIs $\\mathcal{C}_d\\cap\\mathcal{U}_d$ star-shaped about $W_d$ in every positive dimension? For every $d\\ge 1$ and every $B\\in\\mathcal{C}_d\\cap\\mathcal{U}_d$, must the following hold throughout the segment from $W_d$ to $B$?\n$$\n(1-t)W_d+tB\\in\\mathcal{C}_d\\cap\\mathcal{U}_d\n\\qquad t\\in[0,1].\n$$\n\nThe source establishes this through dimension four. Corollary 16 gives star-shapedness of $\\mathcal{U}_3$, and Theorem 17 establishes the circulant assertion in dimension four.",
@@ -38,7 +23,46 @@
           "title": "循环酉随机矩阵关于平坦矩阵是星形的吗？",
           "value": "解答将确定任意循环酉随机矩阵与均匀矩阵作凸组合时，是否在所有维度都保持酉随机性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order one and both parameter endpoints are included. The source handles order two in §IV.A and Eq. (52), order three in Corollary 16 and order four in Theorem 17. Lemma 18 applies to the second restriction in these orders.",
+        "correspondence": {
+          "conclusion": "The matrix (1−t)W_d + tB is circulant and unistochastic at every such t.",
+          "correspondence": "Fin d, Matrix.circulant, Matrix.unitaryGroup and the squared complex norm implement the corresponding domains and predicates. The manuscript and target use t = 1−λ relative to Eq. (39). The English manuscript fields agree with the saved English content. Both translations were reviewed in the same revision of the admin content and rendered using KaTeX 0.19.1.",
+          "definitions": "Section I, page 1, defines W_d with all entries 1/d. Section II, Definition 4 on page 3, identifies unistochastic entries with squared unitary moduli. Definitions 5 and 6 on page 4 identify the circulant structure and the separate circulant-lift restriction.",
+          "hypotheses": "A positive integer d, a real d-by-d circulant unistochastic matrix B, and each real t satisfying 0 ≤ t ≤ 1.",
+          "reviewer": "site-review-fCN98qUkeZ-crSaBDpOx2Ch44uohw0Ce3kxWoAlg7v8",
+          "scope": "The positive-dimensional target uses C_d ∩ U_d. Definition 6 gives C_d², with a circulant unitary lift for each point, and corresponds to the parenthetical question. Lemma 18 shows equality through order four. The paper settles star-shapedness for both restrictions through order four and leaves higher orders open in this version.",
+          "source_statement": "arXiv:2101.11288v1, Section V, Conclusions and Outlook, printed and PDF page 13, first restriction in the sentence beginning “Obviously, the star-shapedness”. The arXiv stamp is 27 Jan 2021."
+        },
+        "dependencies": "The proposition uses the pinned Target.lean imports for complex norms, circulant matrices and unitary groups. Mathematical correspondence was checked by direct reading of the frozen inputs and fixed PDF.",
+        "domains": "Natural numbers restricted to d > 0, real matrices indexed by Fin d, complex unitary witnesses of the same size, and real segment parameters in [0,1].",
+        "evidence": {
+          "audit_sha256": "12e558ac790572210517fa5da14228ffde95fa3de06d8c870dcff37f68d9f91f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea5e8d5121ea543d25acecf5b6f79e3fc5a48568d65533adc69e27ddcbdf0a6e"
+        },
+        "nonvacuity": "The identity gives an admissible endpoint in every order. The constant matrix W_d is circulant, and normalized Fourier entries supply its unistochasticity.",
+        "preparer": "site-publication-312519468e07a7baa0b7193364499060161d6bde",
+        "reviewer": "site-review-fCN98qUkeZ-crSaBDpOx2Ch44uohw0Ce3kxWoAlg7v8",
+        "source_sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3",
+        "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a"
+      },
+      "source": {
+        "authors": [
+          "Grzegorz Rajchel-Mieldzioć",
+          "Kamil Korzekwa",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section V, Conclusions and Outlook, printed and PDF page 13, the first restriction in the sentence on star-shapedness.",
+        "path": "README.md",
+        "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski pose the restricted question in Section V. Corollary 16 gives the three-dimensional unistochastic result and credits its earlier observation to Bengtsson, Ericsson, Kuś, Tadej and Życzkowski, reference 18. Theorem 17 proves the four-dimensional circulant case. Section V summarizes the range up to dimension four.",
+        "revision": "312519468e07a7baa0b7193364499060161d6bde",
+        "sha256": "17819e27ead22a19350f87fd2547c7793f2bb39f481cf050392586523c08b6b3"
+      },
+      "state": "ready",
+      "target_digest": "1d3025346216dafd134efc6c5f509627387383966ec4f1a6ad340e10fa6b3b0a"
     }
   }
 }
